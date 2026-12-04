@@ -37,7 +37,16 @@ const context = await esbuild.context({
 	sourcemap: prod ? false : "inline",
 	treeShaking: true,
 	outfile: "main.js",
-	minify: prod,
+	// Identifiers stay unmangled on purpose: Windows Defender scans a mangled
+	// bundle several times slower, which delays plugin load on Windows.
+	minifyWhitespace: prod,
+	minifySyntax: prod,
+	// esbuild only sets NODE_ENV to production when every minify option is on.
+	define: {
+		"process.env.NODE_ENV": JSON.stringify(
+			prod ? "production" : "development",
+		),
+	},
 });
 
 if (prod) {
