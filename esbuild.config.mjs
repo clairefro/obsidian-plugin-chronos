@@ -1,6 +1,7 @@
 import esbuild from "esbuild";
 import process from "process";
 import { builtinModules as builtins } from "node:module";
+import path from "node:path";
 const _builtins = builtins.default || builtins;
 
 const banner = `/*
@@ -11,10 +12,22 @@ if you want to view the source, please visit the github repository of this plugi
 
 const prod = process.argv[2] === "production";
 
+// Use Obsidian's moment for every moment import, including the ones inside
+// chronos-timeline-md, so main.js doesn't carry its own copies
+const useObsidianMoment = {
+	name: "use-obsidian-moment",
+	setup(build) {
+		build.onResolve({ filter: /^moment(\/|$)/ }, () => ({
+			path: path.resolve("util/obsidianMoment.ts"),
+		}));
+	},
+};
+
 const context = await esbuild.context({
 	banner: { js: banner },
 	entryPoints: ["main.ts"],
 	bundle: true,
+	plugins: [useObsidianMoment],
 	external: [
 		"obsidian",
 		"electron",
