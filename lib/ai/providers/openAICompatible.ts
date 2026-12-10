@@ -52,6 +52,9 @@ export default class OpenAICompatibleProvider implements AIProviderInterface {
 		if (provider === "openrouter" && !apiKey) {
 			throw new Error("No OpenRouter API key provided");
 		}
+		if (provider === "aimlapi" && !apiKey) {
+			throw new Error("No AI/ML API key provided");
+		}
 
 		const model = (
 			this.config.model ||
@@ -64,8 +67,9 @@ export default class OpenAICompatibleProvider implements AIProviderInterface {
 			);
 		}
 
+		// AI/ML API has a fixed endpoint, so its key is only ever sent there.
 		const baseUrl = (
-			this.config.baseUrl ||
+			(provider === "aimlapi" ? "" : this.config.baseUrl) ||
 			PROVIDER_DEFAULT_BASE_URLS[provider] ||
 			""
 		)

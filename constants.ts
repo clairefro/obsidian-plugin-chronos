@@ -7,12 +7,14 @@ const PROVIDER_DEFAULT_MODELS: Record<string, string> = {
 	gemini: "gemini-2.5-flash",
 	anthropic: "claude-haiku-5-5",
 	openrouter: "openai/gpt-6-luna",
+	aimlapi: "openai/gpt-6-luna",
 	ollama: "",
 	lmstudio: "",
 };
 
 const PROVIDER_DEFAULT_BASE_URLS: Record<string, string> = {
 	openrouter: "https://openrouter.ai/api/v1",
+	aimlapi: "https://api.aimlapi.com/v1",
 	ollama: "http://localhost:11434/v1",
 	lmstudio: "http://localhost:1234/v1",
 };

@@ -64,7 +64,7 @@ You can click the button or press `Mod+Shift+Enter` (`Ctrl+Shift+Enter` on Windo
 
 Highlight text in your notes and run the "Generate" command.
 
-Choose a provider in Chronos settings. Cloud providers use a key selected from Obsidian SecretStorage. OpenRouter, Ollama, and LM Studio use OpenAI-compatible endpoints; the local model list is loaded from the server's `/models` endpoint. Set the base URL first, then use **Refresh models** if you change the server or model list. Ollama and LM Studio do not require an API key.
+Choose a provider in Chronos settings. Cloud providers use a key selected from Obsidian SecretStorage. OpenRouter, AI/ML API, Ollama, and LM Studio use OpenAI-compatible endpoints; the local model list is loaded from the server's `/models` endpoint. Set the base URL first, then use **Refresh models** if you change the server or model list. Ollama and LM Studio do not require an API key.
 
 For another OpenAI-compatible service, select **Other OpenAI compatible** and enter its model name and API base URL (for example, `https://example.com/v1`, without `/chat/completions`). Select an API key from Obsidian SecretStorage if the service requires one. The service must support the OpenAI-compatible chat completions API. The configured service receives the text or timeline and instructions you submit.
 

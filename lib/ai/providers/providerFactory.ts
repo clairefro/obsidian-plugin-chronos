@@ -8,6 +8,7 @@ export type ProviderName =
 	| "gemini"
 	| "anthropic"
 	| "openrouter"
+	| "aimlapi"
 	| "ollama"
 	| "lmstudio"
 	| "custom";
@@ -54,6 +55,7 @@ export function getProvider(
 		case "anthropic":
 			return new AnthropicProvider(config.apiKey || "", config.model);
 		case "openrouter":
+		case "aimlapi":
 		case "ollama":
 		case "lmstudio":
 		case "custom":

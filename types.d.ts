@@ -29,6 +29,7 @@ export interface ChronosPluginSettings {
 	geminiSecretName?: string;
 	anthropicSecretName?: string;
 	openrouterSecretName?: string;
+	aimlapiSecretName?: string;
 	ollamaSecretName?: string;
 	lmstudioSecretName?: string;
 	customSecretName?: string;
