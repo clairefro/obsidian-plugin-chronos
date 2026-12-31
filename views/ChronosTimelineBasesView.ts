@@ -158,7 +158,10 @@ export class ChronosTimelineBasesView extends BasesView {
 			});
 		});
 
-		const { markdown, invalid } = chronosItemsToMarkdown(items);
+		const { markdown, invalid } = chronosItemsToMarkdown(
+			items,
+			this.config.get(HEIGHT_KEY),
+		);
 		this.renderInvalidWarning(invalid);
 		this.renderResults(markdown);
 	}
@@ -398,6 +401,11 @@ export const itemProps = {
 	},
 } as const;
 
+// View option: timeline height. See resolveHeight().
+const HEIGHT_KEY = "chronos.height";
+const DEFAULT_HEIGHT_PX = 500;
+const DEFAULT_HEIGHT_ITEM_THRESHOLD = 15;
+
 // Converts the name of an item property to its corresponding config key in the View.
 // This is necessary because Obsidian mixes plugin-defined options with the base options,
 // and "type" is already used in the base options to store the View type.
@@ -505,6 +513,18 @@ export function generateViewOptions(
 				};
 			}),
 		},
+		{
+			displayName: "Display",
+			type: "group",
+			items: [
+				{
+					key: HEIGHT_KEY,
+					type: "text",
+					displayName: "Height",
+					placeholder: "auto, or pixels",
+				},
+			],
+		},
 	];
 }
 
@@ -573,6 +593,7 @@ function chronosItemsToMarkdown(
 		fileName?: string;
 		filePath?: string;
 	}[],
+	heightOption?: unknown,
 ): { markdown: string; invalid: InvalidItem[] } {
 	let lines = [];
 	const invalid: InvalidItem[] = [];
@@ -626,10 +647,37 @@ function chronosItemsToMarkdown(
 			line += ` | ${description}`;
 		lines.push(line);
 	}
-	if (lines.length > 15) {
-		lines = ["> HEIGHT 500\n", ...lines];
+	const height = resolveHeight(heightOption, lines.length);
+	if (height !== undefined) {
+		lines = [`> HEIGHT ${height}\n`, ...lines];
 	}
 	return { markdown: lines.join("\n"), invalid };
+}
+
+// Resolve the view's "Height" option to a pixel height for the HEIGHT flag.
+// Returns undefined when the timeline should size itself to its content.
+//
+// * empty / unset: the default. Fixed height once the timeline is busy
+//   enough that fitting its content would make it very tall.
+// * "auto": always fit the content.
+// * a number: that many pixels.
+// * anything else: treated as unset.
+export function resolveHeight(
+	option: unknown,
+	itemCount: number,
+): number | undefined {
+	const raw =
+		typeof option === "number"
+			? String(option)
+			: typeof option === "string"
+				? option.trim().toLowerCase()
+				: "";
+	if (raw === "auto") return undefined;
+	const px = Number(raw.replace(/px$/, ""));
+	if (raw !== "" && Number.isFinite(px) && px > 0) return Math.round(px);
+	return itemCount > DEFAULT_HEIGHT_ITEM_THRESHOLD
+		? DEFAULT_HEIGHT_PX
+		: undefined;
 }
 
 function normalizeColor(color: string | undefined): string | undefined {
