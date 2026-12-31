@@ -896,6 +896,16 @@ if(file.folder.contains("Japan"), "Japan", if(file.folder.contains("China"), "Ch
 
 See Obsidian's [Formula documentation](https://help.obsidian.md/formulas) for more.
 
+## Bases: Timeline height
+
+By default a Bases timeline fits its content, until it has more than 15 items. Past that it gets a fixed height of 500px and scrolls vertically.
+
+To change this for a view, open the view's settings and set **Height** under **Display**:
+
+- `auto`: always fit the content. The timeline grows and shrinks with the items in view as you pan and zoom.
+- a number, like `800`: a fixed height in pixels.
+- empty: the default described above.
+
 ## Bases: Interacting with the Chronos Timeline view
 
 The Chronos Timeline Bases view automatically links to the related note.
